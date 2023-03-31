@@ -3,10 +3,7 @@
 > The Nym mix node binary was built in the [building nym](../binaries/building-nym.md) section. If you haven't yet built Nym and want to run the code, go there first.
 
 ```admonish info
-The `nym-mixnode` binary is currently one point version ahead of the rest of the platform binaries due to a patch applied between releases:
-
-* platform binaries version: `{{platform_release_version}}`
-* mix node binary version: `{{mix_node_release_version}}`
+The `nym-mixnode` binary is currently one point version ahead of the rest of the platform binaries due to a patch applied between releases. 
 ```
 
 ## Preliminary steps
@@ -184,10 +181,47 @@ From `v1.1.3`, if you unbond your mixnode that means you are leaving the mix
 
 You can bond your mix node via the Desktop wallet.
 
-Open your wallet, and head to the `Bond` page, then select the node type and input your node details.
+* Open your wallet, and head to the `Bond` page, then select the node type and input your node details. Press `continue` 
+
+* You will be asked to run a the `sign` command with your `gateway` - copy and paste the long signature as the value of `--contract-msg` and run it. It will look something like this: 
+
+~~~admonish example collapsible=true title="Console output"
+```
+./nym-mixnode sign --id upgrade_test --contract-msg 5XrvVEMzRJk2AcT2h1o6ErZNb8z1ZzD3h7teipBW3NUtrtYq7vu4DRMgzZRTPVPnyr2YWCxpmKCMFaEXvksnJ
+4jt7np3NMLxsLMrFjEBhh67Crtjy4868vCzAivUqzdc365RiqxQQKtv4r9eTk9mTbE9JY8U3TxzKJCSGcBqbrb9JX3HrZVWm6tqbUYbsnku9pqnfeyeUiaYKY44Lm72TYrkZfRrMAZLMATiXT1ntmiKqT37HzRxNZjiH8qHeQEoRHkgDsmXDXRbfppGTpPrN7R4sjynJzehzUBZ8Ug7ovT9FoAHb8kuVQhUiMs1js6tdwtthzQMbPi9vwxUtVvjYknN2fnJgMnckEhzJJpJDCNdH7YhpPaWQnGVVS334mskiuqkbRVrFPJN2nnwArHr3L2cLxSMk9toKfw7ViKJ2p5E5JxiSmKY1cFGZ7uRLsuQ833PJN9JE8crPtkBNefqkbFNz68S5jPmzUShSvAc4TqXKeovDASFmmhKaPqLUrfsSWm7nzuKnzJSMADF6xSuwr9cknMoirqkRkLe7ybJ2ERwSdf5cUxMjF7yjS8tW9hZudnTUb1uPNDuSmPPVrCR12XZyFzBvVgxH51ZNJTym46nqnfA881LQcmFMnCwJf39rVJ4ASLnzEzmuwXj75QoB9ce9kiLmoBNLYe4QKSB6gDd858VnBtBNQELVuCCZbrTYuSCeNdUFhvMwD4kryc1pBYUa8Ro81F3QVfiKN
+
+      _ __  _   _ _ __ ___
+     | '_ \| | | | '_ \ _ \
+     | | | | |_| | | | | | |
+     |_| |_|\__, |_| |_| |_|
+            |___/
+        
+             (nym-mixnode - version 1.1.14)
+
+    
+>>> attempting to sign 5XrvVEMzRJk2AcT2h1o6ErZNb8z1ZzD3h7teipBW3NUtrtYq7vu4DRMgzZRTPVPnyr2YWCxpmKCMFaEXvksnJ4jt7np3NMLxsLMrFjEBhh67Crtjy4868vCzAivUqzdc365RiqxQQKtv4r9eTk9mTbE9JY8U3TxzKJCSGcBqbrb9JX3HrZVWm6tqbUYbsnku9pqnfeyeUiaYKY44Lm72TYrkZfRrMAZLMATiXT1ntmiKqT37HzRxNZjiH8qHeQEoRHkgDsmXDXRbfppGTpPrN7R4sjynJzehzUBZ8Ug7ovT9FoAHb8kuVQhUiMs1js6tdwtthzQMbPi9vwxUtVvjYknN2fnJgMnckEhzJJpJDCNdH7YhpPaWQnGVVS334mskiuqkbRVrFPJN2nnwArHr3L2cLxSMk9toKfw7ViKJ2p5E5JxiSmKY1cFGZ7uRLsuQ833PJN9JE8crPtkBNefqkbFNz68S5jPmzUShSvAc4TqXKeovDASFmmhKaPqLUrfsSWm7nzuKnzJSMADF6xSuwr9cknMoirqkRkLe7ybJ2ERwSdf5cUxMjF7yjS8tW9hZudnTUb1uPNDuSmPPVrCR12XZyFzBvVgxH51ZNJTym46nqnfA881LQcmFMnCwJf39rVJ4ASLnzEzmuwXj75QoB9ce9kiLmoBNLYe4QKSB6gDd858VnBtBNQELVuCCZbrTYuSCeNdUFhvMwD4kryc1pBYUa8Ro81F3QVfiKN
+>>> decoding the message...
+>>> message to sign: {"nonce":0,"algorithm":"ed25519","message_type":"mixnode-bonding","content":{"sender":"n1eufxdlgt0puwrwptgjfqne8pj4nhy2u5ft62uq","proxy":null,"funds":[{"denom":"unym","amount":"100000000"}],"data":{"mix_node":{"host":"62.240.134.189","mix_port":1789,"verloc_port":1790,"http_api_port":8000,"sphinx_key":"CfZSy1jRfrfiVi9JYexjFWPqWkKoY72t7NdpWaq37K8Z","identity_key":"DhmUYedPZvhP9MMwXdNpPaqCxxTQgjAg78s2nqtTTiNF","version":"1.1.14"},"cost_params":{"profit_margin_percent":"0.1","interval_operating_cost":{"denom":"unym","amount":"40000000"}}}}}
+```
+~~~
+
+* Copy the resulting signature:
+
+```
+>>> The base58-encoded signature is:
+2GbKcZVKFdpi3sR9xoJWzwPuGdj3bvd7yDtDYVoKfbTWdpjqAeU8KS5bSftD5giVLJC3gZiCg2kmEjNG5jkdjKUt
+```
+
+* And paste it into the wallet nodal, then confirm the transaction.
+
+![Paste Signature](../images/wallet-sign.png)
+
+* Your node will now be bonded and ready to mix at the beginning of the next epoch (at most 1 hour). 
 
 #### Bond via the CLI (power users)
 If you want to bond your mix node via the CLI, then check out the [Nym CLI](../tools/nym-cli.md) tool.
+
+**TODO ADD TOMMY INFO** 
 
 ### Running your mix node
 
@@ -207,13 +241,11 @@ Select the correct version and install it to your machine. You will need to prov
 
 Identity Key: GWrymUuLaxVHSs8iE7YW48MB81npnKjrVuJzJsGkeji6
 Sphinx Key: FU89ULkS4YYDXcm5jShhJvoit7H4jG4EXHxRKbS9cXSJ
-Owner Signature: Kd5StZtg5PsjLtWRJ5eQejuLHz3JUNzZrk6Jd4WVS5u9Q5bFt6DvuVzN7NbiX9WMZYpsYMJoegH3Bz94o6gsY6b
 Host: 62.240.134.46 (bind address: 62.240.134.46)
 Version: {{mix_node_release_version}}
 Mix Port: 1789, Verloc port: 1790, Http Port: 8000
 
 You are bonding to wallet address: n1x42mm3gsdg808qu2n3ah4l4r9y7vfdvwkw8az6
-
 
 2022-04-27T16:08:01.159Z INFO  nym_mixnode::node > Starting nym mixnode
 2022-04-27T16:08:01.490Z INFO  nym_mixnode::node > Starting node stats controller...
@@ -254,7 +286,6 @@ This information will be shown in the mixnode's page in the Network Explorer, an
 
 > Remember to restart your mix node process in order for the new description to be propogated
 
-
 ### Upgrading your mix node
 
 Upgrading your node is a two-step process:
@@ -263,8 +294,8 @@ Upgrading your node is a two-step process:
 
 #### Step 1: upgrading your binary
 Follow these steps to upgrade your mix node binary and update its config file:
-* pause your mix node process
-* replace the existing binary with the newest binary (which you can either compile yourself or grab from our [releases page](https://github.com/nymtech/nym/releases))
+* pause your mix node process.
+* replace the existing binary with the newest binary (which you can either compile yourself or grab from our [releases page](https://github.com/nymtech/nym/releases)).
 * re-run `init` with the same values as you used initially. **This will just update the config file, it will not overwrite existing keys**.
 * restart your mix node process with the new binary.
 
@@ -282,11 +313,16 @@ You can either do this graphically via the Desktop Wallet, or the CLI.
 * Update the fields in the `Node Settings` page and click `Submit changes to the blockchain`.
 ![Node Settings Page](../images/wallet-screenshots/node_settings.png)
 
+<!-- * You will be asked to `sign` data in the same way as you did when bonding (for mix nodes that join the mixnet after v1.1.14). See the bonding mix node section above for a step by step guide.   -->
+
 #### Updating node information via the CLI
 You can use either the `nyxd` binary or the `Nym-CLI` tool to update your node information from the command line. With `Nym-CLI`, this command looks like this:
 ```
 ./nym-cli -c <config_file_with_mnemonic>  mixnet operators mixnode settings update-config --version <new_version>
 ```
+
+**TODO ADD TOMMY INFO** 
+
 You can read more about the Nym CLI tool [here](../tools/nym-cli.md).
 ### Displaying mix node information
 
@@ -301,7 +337,6 @@ You can always check the details of your mix node with the `node-details` comman
 
 Identity Key: GWrymUuLaxVHSs8iE7YW48MB81npnKjrVuJzJsGkeji6
 Sphinx Key: FU89ULkS4YYDXcm5jShhJvoit7H4jG4EXHxRKbS9cXSJ
-Owner Signature: Kd5StZtg5PsjLtWRJ5eQejuLHz3JUNzZrk6Jd4WVS5u9Q5bFt6DvuVzN7NbiX9WMZYpsYMJoegH3Bz94o6gsY6b
 Host: 62.240.134.46 (bind address: 62.240.134.46)
 Version: {{mix_node_release_version}}
 Mix Port: 1789, Verloc port: 1790, Http Port: 8000
