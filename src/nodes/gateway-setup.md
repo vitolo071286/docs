@@ -205,12 +205,12 @@ You can bond your gateway via the Desktop wallet.
 
 ![Paste Signature](../images/wallet-sign.png)
 
-* Your gateway is now bonded.  
+* Your gateway is now bonded. 
+
+> You are asked to `sign` a transaction on bonding so that the mixnet smart contract is able to map your nym address to your node. This allows us to create a nonce for each account and defend against replay attacks.
 
 #### Via the CLI (power users)
-If you want to bond your Gateway via the CLI, then check out the [Nym CLI](../tools/nym-cli.md) tool. 
-
-**TODO ADD TOMMY INFO** 
+If you want to bond your mix node via the CLI, then check out the [relevant section in the Nym CLI](../tools/nym-cli.md#bond-a-gateway) docs.
 
 ### Running your gateway
 The `run` command starts the gateway:

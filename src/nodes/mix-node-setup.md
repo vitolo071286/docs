@@ -218,10 +218,10 @@ You can bond your mix node via the Desktop wallet.
 
 * Your node will now be bonded and ready to mix at the beginning of the next epoch (at most 1 hour). 
 
-#### Bond via the CLI (power users)
-If you want to bond your mix node via the CLI, then check out the [Nym CLI](../tools/nym-cli.md) tool.
+> You are asked to `sign` a transaction on bonding so that the mixnet smart contract is able to map your nym address to your node. This allows us to create a nonce for each account and defend against replay attacks.
 
-**TODO ADD TOMMY INFO** 
+#### Bond via the CLI (power users)
+If you want to bond your mix node via the CLI, then check out the [relevant section in the Nym CLI](../tools/nym-cli.md#bond-a-mix-node) docs.
 
 ### Running your mix node
 
@@ -313,17 +313,9 @@ You can either do this graphically via the Desktop Wallet, or the CLI.
 * Update the fields in the `Node Settings` page and click `Submit changes to the blockchain`.
 ![Node Settings Page](../images/wallet-screenshots/node_settings.png)
 
-<!-- * You will be asked to `sign` data in the same way as you did when bonding (for mix nodes that join the mixnet after v1.1.14). See the bonding mix node section above for a step by step guide.   -->
-
 #### Updating node information via the CLI
-You can use either the `nyxd` binary or the `Nym-CLI` tool to update your node information from the command line. With `Nym-CLI`, this command looks like this:
-```
-./nym-cli -c <config_file_with_mnemonic>  mixnet operators mixnode settings update-config --version <new_version>
-```
+If you want to bond your mix node via the CLI, then check out the [relevant section in the Nym CLI](../tools/nym-cli.md#upgrade-a-mix-node) docs.
 
-**TODO ADD TOMMY INFO** 
-
-You can read more about the Nym CLI tool [here](../tools/nym-cli.md).
 ### Displaying mix node information
 
 You can always check the details of your mix node with the `node-details` command:
