@@ -90,11 +90,7 @@ You can also check the various arguments required for individual commands with:
 ```
 
 
-### Initialising your gateway (standard mode)
-```admonish caution
-If you are following these instructions to set up a gateway as part of a Service Grant, **ignore these instructions and jump to the step [below](./gateway-setup.md#initialising-your-gateway-stats-mode)**
-```
-
+### Initialising your gateway 
 To check available configuration options use:
 
 ```
@@ -170,29 +166,22 @@ The following command returns a gateway on your current IP with the `id` of `sup
 
 The `$(curl ifconfig.me)` command above returns your IP automatically using an external service. Alternatively, you can enter your IP manually wish. If you do this, remember to enter your IP **without** any port information.
 
-### Initialising your gateway (stats mode)
-The following command returns a gateway on your current IP with the `id` of `supergateway` with statistics enabled:
-
-```
-./nym-gateway init --id supergateway --host $(curl ifconfig.me) --wallet-address <WALLET_ADDRESS> --mnemonic <MNEMONIC> --enabled-statistics true
-```
-
-The `$(curl ifconfig.me)` command above returns your IP automatically using an external service. Alternatively, you can enter your IP manually wish. If you do this, remember to enter your IP **without** any port information.
-
 ### Bonding your gateway
 #### Via the Desktop wallet (recommended)
 You can bond your gateway via the Desktop wallet. 
 
 Open your wallet, and head to the `Bond` page, then select the node type and input your node details. 
 
+You will be asked to run a `sign` command - copy and paste the long signature as the value of `--contract-msg` and then copy the resulting signature into the bottom field of the wallet nodal 
+
+**TODO ADD SCREENSHOT** 
+
 #### Via the CLI (power users)
 If you want to bond your Gateway via the CLI, then check out the [Nym CLI](../tools/nym-cli.md) tool. 
 
-### Running your gateway (standard mode)
-```admonish caution
-If you are following these instructions to set up a gateway as part of a Service Grant, **ignore these instructions and jump to the step [below](./gateway-setup.md#running-your-gateway-stats-mode)**
-```
+**TODO ADD TOMMY INFO** 
 
+### Running your gateway (standard mode)
 The `run` command starts the gateway:
 
 ```
@@ -209,7 +198,6 @@ Select the correct version and install it to your machine. You will need to prov
 
 Identity Key: 6jWSJZsQ888jwzi1CBfkHefiDdUEjgwfeMfJU4RNhDuk
 Sphinx Key: HbqYJwjmtzDi4WzGp7ehj8Ns394sRvJnxtanX28upon
-Owner Signature: wRKxr1CnoyBB9AYPSaXgE4dCP757ffMz5gkja8EKaYR82a63FK9HYV3HXZnLcSaNXkzN3CJnxG2FREv1ZE9xwvx
 Host: 62.240.134.46 (bind address: 62.240.134.46)
 Version: 1.1.
 Mix Port: 1789, Clients port: 9000
@@ -222,74 +210,6 @@ Data store is at: "/home/mx/.nym/gateways/supergateway/data/db.sqlite"
 > Starting client [web]socket listener...
 2022-04-27T16:04:34.269Z INFO  nym_gateway::node                                      > Finished nym gateway startup procedure - it should now be able to receive mix and client traffic!
 
-```
-~~~
-
-### Running your gateway (stats mode)
-```
-./nym-gateway run --id supergateway --enabled-statistics true
-```
-
-The `--enabled-statistics` flag starts the gateway in a mode which reports very minimal usage statistics - the amount of bytes sent to a service, and the number of requests - to a service we run, as part of the Nym Connect Beta testing. 
-
-Use the following command to ping our stats service to see what it has recorded (remember to change the `'until'` date):  
-
-```
-curl -d '{"since":"2022-07-26T12:46:00.000000+00:00", "until":"2022-07-26T12:57:00.000000+00:00"}' -H "Content-Type: application/json" -X POST https://mainnet-stats.nymte.ch:8090/v1/all-statistics
-```
-
-~~~admonish example collapsible=true title="Console output"
-```
-      [
-        {
-            "Service":{
-              "requested_service":"chat-0.core.keybaseapi.com:443",
-              "request_processed_bytes":294,
-              "response_processed_bytes":0,
-              "interval_seconds":60,
-              "timestamp":"2022-07-26 12:55:44.459257091"
-            }
-        },
-        {
-            "Service":{
-              "requested_service":"chat-0.core.keybaseapi.com:443",
-              "request_processed_bytes":890,
-              "response_processed_bytes":0,
-              "interval_seconds":60,
-              "timestamp":"2022-07-26 12:56:44.459333653"
-            }
-        },
-        {
-            "Service":{
-              "requested_service":"api-0.core.keybaseapi.com:443",
-              "request_processed_bytes":1473,
-              "response_processed_bytes":0,
-              "interval_seconds":60,
-              "timestamp":"2022-07-26 12:56:44.459333653"
-            }
-        },
-        {
-            "Gateway":{
-              "gateway_id":"Fo4f4SQLdoyoGkFae5TpVhRVoXCF8UiypLVGtGjujVPf",
-              "inbox_count":8,
-              "timestamp":"2022-07-26 12:46:34.148075290"
-            }
-        },
-        {
-            "Gateway":{
-              "gateway_id":"2BuMSfMW3zpeAjKXyKLhmY4QW1DXurrtSPEJ6CjX3SEh",
-              "inbox_count":6,
-              "timestamp":"2022-07-26 12:46:51.578765358"
-            }
-        },
-        {
-            "Gateway":{
-              "gateway_id":"Fo4f4SQLdoyoGkFae5TpVhRVoXCF8UiypLVGtGjujVPf",
-              "inbox_count":8,
-              "timestamp":"2022-07-26 12:47:34.149270862"
-            }
-        }
-      ]                            
 ```
 ~~~
 
@@ -350,9 +270,6 @@ WantedBy=multi-user.target
 
 Put the above file onto your system at `/etc/systemd/system/nym-gateway.service`.
 
-If you want to enable statistics mode, the start command would be: 
-`ExecStart=/home/nym/nym-gateway run --id supergateway --enabled-statistics true`
-  
 Change the path in `ExecStart` to point at your gateway binary (`nym-gateway`), and the `User` so it is the user you are running as.
 
 If you have built nym on your server, and your username is `jetpanther`, then the start command might look like this:
