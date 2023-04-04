@@ -54,7 +54,7 @@ OPTIONS:
             Overrides the vesting contract address provided either as an environment variable or in
             a config file
 
-subcommandS:
+subcommands:
     account             Query and manage Nyx blockchain accounts
     block               Query chain blocks
     cosmwasm            Manage and execute WASM smart contracts
@@ -67,55 +67,11 @@ subcommandS:
 ```
 ~~~
 
-## Features 
-You can use this binary for account management, querying and sending transactions to the mixnet [smart contracts](https://github.com/nymtech/nym/tree/release/{{platform_release_version}}/contracts). 
-
-Currently supported features include: 
-
-* **Account Management**
-    * create a new account with a random mnemonic
-    * query the account balance
-    * query the account public key (needed to verify signatures)
-    * query for transactions originating from the account
-    * send tokens to another account
-* **Blockchain Queries**
-    * query for the current block height
-    * query for a block at a height
-    * query for a block at a timestamp
-* **Smart Contract Interaction**
-    * upload a smart contract
-    * instantiate a smart contract
-    * upgrade a smart contract
-    * execute a smart contract method
-* **Mixnet Interaction**
-    * ledger Directory
-    * query for mixnodes
-    * query for gateways
-* **Operators**
-    * bond/unbond a mixnode or gateway
-    * query for waiting rewards
-    * withdraw rewards
-    * manage mixnode settings
-* **Delegators**
-    * delegate/undelegate to a mixnode
-    * query for waiting rewards
-    * withdraw rewards
-* **Signature Generation and Verification**
-    * create a signature for string data (UTF-8)
-    * verify a signature for an account
-* **Vesting**
-    * create a vesting schedule
-    * query for a vesting schedule
-* **Coconut (coming soon)**
-    * issue credentials
-    * verify credentials
-
 ## Example Usage 
 Below we have listed some example commands for some of the features listed above. 
 
 If ever in doubt what you need to type, or if you want to see alternative parameters for a command, use the `nym-cli <subcommand_name> --help` to view all available options.
 
-Example:
 ```
 ./nym-cli account create --help     
 ```
@@ -159,19 +115,17 @@ OPTIONS:
 ```
 ~~~
 
-#### Create account
+### Create account
 
 Creates an account with a random Mnemonic and a new address.
 
 ```
 ./nym-cli account create     
-```
-*Result:*
 
-```
-# Mnemonic
+# Result:
+# 1. Mnemonic
 assist jungle spoil domain saddle energy box carpet toy resist castle faith talent note outdoor inform cage lecture syrup trigger dress oppose slender museum
-# Address
+# 2. Address
 n132tpw4kkfas7ah0vmq78dwurhxljf2f869tlf5
 ```
 > NEVER share your mnemonic with anyone. Keep it stored in a safe and secure location.
@@ -183,10 +137,8 @@ Queries the existing balance of an account.
 ```
 # Using adddress below for example purposes.
 ./nym-cli account balance n1hzn28p2c6pzr98r85jp3h53fy8mju5w7ndd5vh     
-```
-*Result:*
 
-```
+# Result:
 2022-11-10T10:28:54.009Z INFO  nym_cli_commands::validator::account::balance > Getting balance for n1hzn28p2c6pzr98r85jp3h53fy8mju5w7ndd5vh...
 
 # Balance for each token will be listed here
@@ -208,23 +160,21 @@ Sends tokens to an account using an address.
 ./nym-cli account send <ADDRESS> <AMOUNT>
 ```
 
-### Get the current height of a block
+### Get the current block height
 
-Queries the current height balance of an block.
+Queries the specified blockchain (Nyx chain by default) for the current block height.
 
 ```
 ./nym-cli block current-height --mnemonic <mnemonic>
-```
 
-*Result:*
-```
+# Result: 
 Current block height:
 <BLOCK_HEIGHT>
 ```
 
-### Query for a mixnode
+### Query for a mix node
 
-Query a mixnode on the mixnet.
+Query a mix node on the mixnet.
 
 ```
 ./nym-cli mixnet query mixnodes --mnemonic <mnemonic>
@@ -233,27 +183,66 @@ Query a mixnode on the mixnet.
 
 ### Bond a mix node
 
-Bond a mix node.
+Bonding a mix node is a process that takes a few steps due to the need to sign a transaction with your nym address for replay attack protection. 
 
+* generate a signature payload: 
 ```
-nym-cli mixnet operators mixnode bond --mnemonic <mnemonic> --host <HOST> --signature <SIGNATURE> --sphinx-key <SPHINX_KEY> --identity-key <IDENTITY_KEY> --version <VERSION> --amount <AMOUNT>
+./nym-cli mixnet operators mixnode create-mixnode-bonding-sign-payload 
+
+# returns something like 
+97GEhgMrPTmQVZgHqJeqWmgQ154GLKqy8xNGtLkV8xy5xc1SuwsEnqjhtZVshBYK74n53fFkKbSrS6kxkBE3vUikbU76JZmLMFmfR7aaU2NdBnfTPPHP2nwb2hJiEueq4SvvtDtQckxv7ZJzdxyXHxUeDPhzbprxTff78U3NGNk4cg6Q2K4EFqishdaqToedsXAPvVCWNbC1iWVjEq8nJ95Eb3NJyi3KmXcNDy4i8ZXgZHu4v8F4htXq2vZUdBSbizdkNr1NRvEg6PGVQdTseyuN8JxD3yuvrqprPY2kvJaT2YiYLPgWxoQtbfwcpkX4PP1PvwuMg4W8EXhitMpM2WHqLDP5vgfDGxdDCmRS44pM8ya4hcQ4g3McHWxduGWdbCzNNEsX6oQw4LVFcWn4mhbXSgqHwNQMm2TQW6LatYZSwCczdhEwV2CXe36UGCUzozmm4nj9qfUtXqDzMrHAAS8kjbKaVNaVaRRKgauQrHnK7QGg1QpVnnaxCs14wvUb62sio8XZmMzP2SjVaRJFCyJB3UwZ6L4oXMGMXSRsiKe8ZNTaa6iX69tx54CAAHBHoiReiq7E5T2VuR5v
 ```
 
-> The same command can be applied with a gateway. Just replace `mixnode` with `gateway`.
+* sign this payload: 
+```
+./nym-mixnode sign --id upgrade_test --contract-msg 97GEhgMrPTmQVZgHqJeqWmgQ154GLKqy8xNGtLkV8xy5xc1SuwsEnqjhtZVshBYK74n53fFkKbSrS6kxkBE3vUikbU76JZmLMFmfR7aaU2NdBnfTPPHP2nwb2hJiEueq4SvvtDtQckxv7ZJzdxyXHxUeDPhzbprxTff78U3NGNk4cg6Q2K4EFqishdaqToedsXAPvVCWNbC1iWVjEq8nJ95Eb3NJyi3KmXcNDy4i8ZXgZHu4v8F4htXq2vZUdBSbizdkNr1NRvEg6PGVQdTseyuN8JxD3yuvrqprPY2kvJaT2YiYLPgWxoQtbfwcpkX4PP1PvwuMg4W8EXhitMpM2WHqLDP5vgfDGxdDCmRS44pM8ya4hcQ4g3McHWxduGWdbCzNNEsX6oQw4LVFcWn4mhbXSgqHwNQMm2TQW6LatYZSwCczdhEwV2CXe36UGCUzozmm4nj9qfUtXqDzMrHAAS8kjbKaVNaVaRRKgauQrHnK7QGg1QpVnnaxCs14wvUb62sio8XZmMzP2SjVaRJFCyJB3UwZ6L4oXMGMXSRsiKe8ZNTaa6iX69tx54CAAHBHoiReiq7E5T2VuR5v
+```
 
-### Unbond a gateway
+* bond the node using the signature: 
+```
+./nym-cli --mnemonic <mnemonic> mixnet operators mixnode bond --amount 100000000 --mix-port 1789 --version "1.1.13" --host "85.163.111.99" --identity-key "B6pWscxYb8sPAdKTci8zPy5AgMzn5Zx8KpWwQNCyUSU7" --location "nym-town" --sphinx-key "o6MmKHzRewpNzVwaV37ZX9G3BfK4AmfYvsQfyoyAFRk" --signature "2TujBZfer8r5QM639Yb8coD9xH6f5eXzjAT5dD7wMom9fH8D1u36d7UpPdVaaZrWsCynmYpobwMWqiMKr5kM6CprD"
+```
 
-Unbond from a gateway. 
+### Bond a gateway 
+Bonding a mix node is a process that takes a few steps due to the need to sign a transaction with your nym address for replay attack protection. 
 
+* generate a signature payload: 
+```
+./nym-cli mixnet operators gateway create-gateway-bonding-sign-payload 
+
+# returns something like 
+97GEhgMrPTmQVZgHqJeqWmgQ154GLKqy8xNGtLkV8xy5xc1SuwsEnqjhtZVshBYK74n53fFkKbSrS6kxkBE3vUikbU76JZmLMFmfR7aaU2NdBnfTPPHP2nwb2hJiEueq4SvvtDtQckxv7ZJzdxyXHxUeDPhzbprxTff78U3NGNk4cg6Q2K4EFqishdaqToedsXAPvVCWNbC1iWVjEq8nJ95Eb3NJyi3KmXcNDy4i8ZXgZHu4v8F4htXq2vZUdBSbizdkNr1NRvEg6PGVQdTseyuN8JxD3yuvrqprPY2kvJaT2YiYLPgWxoQtbfwcpkX4PP1PvwuMg4W8EXhitMpM2WHqLDP5vgfDGxdDCmRS44pM8ya4hcQ4g3McHWxduGWdbCzNNEsX6oQw4LVFcWn4mhbXSgqHwNQMm2TQW6LatYZSwCczdhEwV2CXe36UGCUzozmm4nj9qfUtXqDzMrHAAS8kjbKaVNaVaRRKgauQrHnK7QGg1QpVnnaxCs14wvUb62sio8XZmMzP2SjVaRJFCyJB3UwZ6L4oXMGMXSRsiKe8ZNTaa6iX69tx54CAAHBHoiReiq7E5T2VuR5v
+```
+
+* sign this payload: 
+```
+./nym-gateway sign --id upgrade_test --contract-msg 97GEhgMrPTmQVZgHqJeqWmgQ154GLKqy8xNGtLkV8xy5xc1SuwsEnqjhtZVshBYK74n53fFkKbSrS6kxkBE3vUikbU76JZmLMFmfR7aaU2NdBnfTPPHP2nwb2hJiEueq4SvvtDtQckxv7ZJzdxyXHxUeDPhzbprxTff78U3NGNk4cg6Q2K4EFqishdaqToedsXAPvVCWNbC1iWVjEq8nJ95Eb3NJyi3KmXcNDy4i8ZXgZHu4v8F4htXq2vZUdBSbizdkNr1NRvEg6PGVQdTseyuN8JxD3yuvrqprPY2kvJaT2YiYLPgWxoQtbfwcpkX4PP1PvwuMg4W8EXhitMpM2WHqLDP5vgfDGxdDCmRS44pM8ya4hcQ4g3McHWxduGWdbCzNNEsX6oQw4LVFcWn4mhbXSgqHwNQMm2TQW6LatYZSwCczdhEwV2CXe36UGCUzozmm4nj9qfUtXqDzMrHAAS8kjbKaVNaVaRRKgauQrHnK7QGg1QpVnnaxCs14wvUb62sio8XZmMzP2SjVaRJFCyJB3UwZ6L4oXMGMXSRsiKe8ZNTaa6iX69tx54CAAHBHoiReiq7E5T2VuR5v
+```
+
+* bond the node using this signature: 
+```
+./nym-cli --mnemonic <mnemonic> mixnet operators gateway bond --amount 100000000 --mix-port 1789 --version "1.1.13" --host "85.163.111.99" --identity-key "B6pWscxYb8sPAdKTci8zPy5AgMzn5Zx8KpWwQNCyUSU7" --location "nym-town" --sphinx-key "o6MmKHzRewpNzVwaV37ZX9G3BfK4AmfYvsQfyoyAFRk" --signature "2TujBZfer8r5QM639Yb8coD9xH6f5eXzjAT5dD7wMom9fH8D1u36d7UpPdVaaZrWsCynmYpobwMWqiMKr5kM6CprD"
+```
+
+### Unbond a node
+
+Unbond a mix node or gateway. 
 ```
 ./nym-cli mixnet operators gateway unbound --mnemonic <mnemonic>
 ```
 
-> The same command can be applied with a mixnode. Just replace `gateway` with `mixnode`.
+> The same command can be applied with a mix node. Just replace `gateway` with `mixnode`.
+
+### Upgrade a mix node
+
+Upgrade your node config. 
+```
+./nym-cli mixnet operators mixnode settings update-config --version <new_version>
+```
 
 ### Claim a vesting reward for a mixnode
 
-Claim rewards for a mixnode bonded with locked tokens.
+Claim rewards for a mix node bonded with locked tokens.
 
 ```
 ./nym-cli mixnet operators mixnode rewards vesting-claim --mnemonic <mnemonic>
@@ -276,7 +265,6 @@ Manage your mix node settings stored in the directory.
 ### Delegate Stake
 
 Delegate to a mix node.
-
 ```
 ./nym-cli mixnet delegators delegate --amount <AMOUNT> –mix-id <MIX_ID> --mnemonic <mnemonic>
 ```
@@ -284,7 +272,6 @@ Delegate to a mix node.
 ### Undelegate Stake
 
 Remove stake from a mix node.
-
 ```
 ./nym-cli mixnet delegators undelegate --mix-id <MIX-ID> --mnemonic <mnemonic>
 ```
@@ -292,35 +279,31 @@ Remove stake from a mix node.
 ### Query a reward for a delegator
 
 Claim rewards accumulated during the delegation of unlocked tokens.
-
 ```
 ./nym-cli mixnet delegators rewards claim --mix-id <MIX-ID> --mnemonic <mnemonic>
 ```
 
 
-### Signature Generation : Sign a message
+### Signature Generation: Sign a message
 
 Sign a message.
-
 ```
 ./nym-cli signature sign --mnemonic <mnemonic> <MESSAGE>
-```
 
-*Result:*
-```
+# Result:
 {"account_id":<ACCOUNT_ID>,"public_key":{"@type":"/cosmos.crypto.secp256k1.PubKey","key":<PUBLIC_KEY>},"signature":"<OUTPUT_SIGNATURE>"}
 ```
-**Signature Generation : Verify a signature**
+
+### Signature Generation: Verify a signature
 
 Verify a signature.
-
 ```
 ./nym-cli signature verify  --mnemonic <mnemonic> <PUBLIC_KEY_OR_ADDRESS> <SIGNATURE_AS_HEX> <MESSAGE> 
 ```
 
 ### Create a Vesting Schedule
 
-Creates a vesting schedule.
+Creates a vesting schedule for an account in the [vesting smart contract](../nyx/vesting-contract.md).
 
 ```
 ./nym-cli vesting-schedule create --mnemonic <mnemonic> --address <ADDRESS> --amount <AMOUNT>
@@ -328,7 +311,7 @@ Creates a vesting schedule.
 
 ### Query a Vesting Schedule
 
-Query for vesting schedule.
+Query for vesting schedule in the [vesting smart contract](../nyx/vesting-contract.md).
 
 ```
 ./nym-cli vesting-schedule query --mnemonic <mnemonic>
@@ -337,22 +320,21 @@ Query for vesting schedule.
 
 ## Staking on someone's behalf (for custodians)
 
-
 There is a limitation the the staking address can only perform the following actions (and are visible via the Nym Wallet:
 
 - Bond on the gaƒteway's or mix node's behalf.
 - Delegate or Undelegate (to a mix node in order to begin receiving rewards)
 - Claiming the rewards on the account
 
-:::note
+```admonish note title=""
 The staking address has no ability to withdraw any coins from the parent's account.
-:::
+```
 
 The staking address must maintain the same level of security as the parent mnemonic; while the parent mnemonic's delegations and bonding events will be visible to the parent owner, the staking address will be the only account capable of undoing the bonding and delegating from the mix nodes or gateway.
 
 Query for staking on behlaf of someone else
 ```
-./nym-cli --config-env-file 'path/to/env/file' --mnemonic <staking address mnemonic>  mixnet delegators delegate --mix-id <input> --identity-key <input> --amount <input>
+./nym-cli --mnemonic <staking address mnemonic>  mixnet delegators delegate --mix-id <input> --identity-key <input> --amount <input>
 ```
 
 

@@ -90,11 +90,7 @@ You can also check the various arguments required for individual commands with:
 ```
 
 
-### Initialising your gateway (standard mode)
-```admonish caution
-If you are following these instructions to set up a gateway as part of a Service Grant, **ignore these instructions and jump to the step [below](./gateway-setup.md#initialising-your-gateway-stats-mode)**
-```
-
+### Initialising your gateway 
 To check available configuration options use:
 
 ```
@@ -170,29 +166,53 @@ The following command returns a gateway on your current IP with the `id` of `sup
 
 The `$(curl ifconfig.me)` command above returns your IP automatically using an external service. Alternatively, you can enter your IP manually wish. If you do this, remember to enter your IP **without** any port information.
 
-### Initialising your gateway (stats mode)
-The following command returns a gateway on your current IP with the `id` of `supergateway` with statistics enabled:
-
-```
-./nym-gateway init --id supergateway --host $(curl ifconfig.me) --wallet-address <WALLET_ADDRESS> --mnemonic <MNEMONIC> --enabled-statistics true
-```
-
-The `$(curl ifconfig.me)` command above returns your IP automatically using an external service. Alternatively, you can enter your IP manually wish. If you do this, remember to enter your IP **without** any port information.
-
 ### Bonding your gateway
-#### Via the Desktop wallet (recommended)
+#### Via the Desktop wallet
 You can bond your gateway via the Desktop wallet. 
 
-Open your wallet, and head to the `Bond` page, then select the node type and input your node details. 
+* Open your wallet, and head to the `Bond` page, then select the node type and input your node details. Press `continue` 
 
-#### Via the CLI (power users)
-If you want to bond your Gateway via the CLI, then check out the [Nym CLI](../tools/nym-cli.md) tool. 
+* You will be asked to run a the `sign` command with your `gateway` - copy and paste the long signature as the value of `--contract-msg` and run it. It will look something like this: 
 
-### Running your gateway (standard mode)
-```admonish caution
-If you are following these instructions to set up a gateway as part of a Service Grant, **ignore these instructions and jump to the step [below](./gateway-setup.md#running-your-gateway-stats-mode)**
+~~~admonish example collapsible=true title="Console output"
+```
+./nym-gateway sign --id upgrade_test --contract-msg 2Mf8xYytgEeyJke9LA7TjhHoGQWNBEfgHZtTyy2krFJfGHSiqy7FLgTnauSkQepCZTqKN5Yfi34JQCuog9k6FGA2EjsdpNGAWHZiuUGDipyJ6UksNKRxnFKhYW7ri4MRduyZwbR98y5fQMLAwHne1Tjm9cXYCn8McfigNt77WAYwBk5bRRKmC34BJMmWcAxphcLES2v9RdSR68tkHSpy2C8STfdmAQs3tZg8bJS5Qa8pQdqx14TnfQAPLk3QYCynfUJvgcQTrg29aqCasceGRpKdQ3Tbn81MLXAGAs7JLBbiMEAhCezAr2kEN8kET1q54zXtKz6znTPgeTZoSbP8rzf4k2JKHZYWrHYF9JriXepuZTnyxAKAxvGFPBk8Z6KAQi33NRQkwd7MPyttatHna6kG9x7knffV6ebGzgRBf7NV27LurH8x4L1uUXwm1v1UYCA1WSBQ9Pp2JW69k5v5v7G9gBy8RUcZnMbeL26Qqb8WkuGcmuHhaFfoqSfV7PRHPpPT4M8uRqUyR4bjUtSJJM1yh6QSeZk9BEazzoJqPeYeGoiFDZ3LMj2jesbJweQR4caaYuRczK92UGSSqu9zBKmE45a
+
+
+      _ __  _   _ _ __ ___
+     | '_ \| | | | '_ \ _ \
+     | | | | |_| | | | | | |
+     |_| |_|\__, |_| |_| |_|
+            |___/
+
+             (nym-gateway - version 1.1.13)
+
+    
+>>> attempting to sign 2Mf8xYytgEeyJke9LA7TjhHoGQWNBEfgHZtTyy2krFJfGHSiqy7FLgTnauSkQepCZTqKN5Yfi34JQCuog9k6FGA2EjsdpNGAWHZiuUGDipyJ6UksNKRxnFKhYW7ri4MRduyZwbR98y5fQMLAwHne1Tjm9cXYCn8McfigNt77WAYwBk5bRRKmC34BJMmWcAxphcLES2v9RdSR68tkHSpy2C8STfdmAQs3tZg8bJS5Qa8pQdqx14TnfQAPLk3QYCynfUJvgcQTrg29aqCasceGRpKdQ3Tbn81MLXAGAs7JLBbiMEAhCezAr2kEN8kET1q54zXtKz6znTPgeTZoSbP8rzf4k2JKHZYWrHYF9JriXepuZTnyxAKAxvGFPBk8Z6KAQi33NRQkwd7MPyttatHna6kG9x7knffV6ebGzgRBf7NV27LurH8x4L1uUXwm1v1UYCA1WSBQ9Pp2JW69k5v5v7G9gBy8RUcZnMbeL26Qqb8WkuGcmuHhaFfoqSfV7PRHPpPT4M8uRqUyR4bjUtSJJM1yh6QSeZk9BEazzoJqPeYeGoiFDZ3LMj2jesbJweQR4caaYuRczK92UGSSqu9zBKmE45a
+>>> decoding the message...
+>>> message to sign: {"nonce":0,"algorithm":"ed25519","message_type":"gateway-bonding","content":{"sender":"n1ewmme88q22l8syvgshqma02jv0vqrug9zq9dy8","proxy":null,"funds":[{"denom":"unym","amount":"100000000"}],"data":{"gateway":{"host":"62.240.134.189","mix_port":1789,"clients_port":9000,"location":"62.240.134.189","sphinx_key":"FKbuN7mPdoCG9jA3CkAfXxC5X4rHhqeMVtmfRtJ3cFZd","identity_key":"3RoAhR8gEdfBETMjm2vbMFzKddxXDdE9ygBAnJHWqSzD","version":"1.1.13"}}}}
+```
+~~~
+
+* Copy the resulting signature:
+
+```
+>>> The base58-encoded signature is:
+2SPDjLjX4b6XEtkgG7yD8Znsb1xycL1edFvRK4JcVnPsM9k6HXEUUeVS6rswRiYxoj1bMgiRKyPDwiksiuyxu8Xi
 ```
 
+* And paste it into the wallet nodal, then confirm the transaction.
+
+![Paste Signature](../images/wallet-sign.png)
+
+* Your gateway is now bonded. 
+
+> You are asked to `sign` a transaction on bonding so that the mixnet smart contract is able to map your nym address to your node. This allows us to create a nonce for each account and defend against replay attacks.
+
+#### Via the CLI (power users)
+If you want to bond your mix node via the CLI, then check out the [relevant section in the Nym CLI](../tools/nym-cli.md#bond-a-gateway) docs.
+
+### Running your gateway
 The `run` command starts the gateway:
 
 ```
@@ -209,7 +229,6 @@ Select the correct version and install it to your machine. You will need to prov
 
 Identity Key: 6jWSJZsQ888jwzi1CBfkHefiDdUEjgwfeMfJU4RNhDuk
 Sphinx Key: HbqYJwjmtzDi4WzGp7ehj8Ns394sRvJnxtanX28upon
-Owner Signature: wRKxr1CnoyBB9AYPSaXgE4dCP757ffMz5gkja8EKaYR82a63FK9HYV3HXZnLcSaNXkzN3CJnxG2FREv1ZE9xwvx
 Host: 62.240.134.46 (bind address: 62.240.134.46)
 Version: 1.1.
 Mix Port: 1789, Clients port: 9000
@@ -225,77 +244,13 @@ Data store is at: "/home/mx/.nym/gateways/supergateway/data/db.sqlite"
 ```
 ~~~
 
-### Running your gateway (stats mode)
-```
-./nym-gateway run --id supergateway --enabled-statistics true
-```
-
-The `--enabled-statistics` flag starts the gateway in a mode which reports very minimal usage statistics - the amount of bytes sent to a service, and the number of requests - to a service we run, as part of the Nym Connect Beta testing. 
-
-Use the following command to ping our stats service to see what it has recorded (remember to change the `'until'` date):  
-
-```
-curl -d '{"since":"2022-07-26T12:46:00.000000+00:00", "until":"2022-07-26T12:57:00.000000+00:00"}' -H "Content-Type: application/json" -X POST https://mainnet-stats.nymte.ch:8090/v1/all-statistics
-```
-
-~~~admonish example collapsible=true title="Console output"
-```
-      [
-        {
-            "Service":{
-              "requested_service":"chat-0.core.keybaseapi.com:443",
-              "request_processed_bytes":294,
-              "response_processed_bytes":0,
-              "interval_seconds":60,
-              "timestamp":"2022-07-26 12:55:44.459257091"
-            }
-        },
-        {
-            "Service":{
-              "requested_service":"chat-0.core.keybaseapi.com:443",
-              "request_processed_bytes":890,
-              "response_processed_bytes":0,
-              "interval_seconds":60,
-              "timestamp":"2022-07-26 12:56:44.459333653"
-            }
-        },
-        {
-            "Service":{
-              "requested_service":"api-0.core.keybaseapi.com:443",
-              "request_processed_bytes":1473,
-              "response_processed_bytes":0,
-              "interval_seconds":60,
-              "timestamp":"2022-07-26 12:56:44.459333653"
-            }
-        },
-        {
-            "Gateway":{
-              "gateway_id":"Fo4f4SQLdoyoGkFae5TpVhRVoXCF8UiypLVGtGjujVPf",
-              "inbox_count":8,
-              "timestamp":"2022-07-26 12:46:34.148075290"
-            }
-        },
-        {
-            "Gateway":{
-              "gateway_id":"2BuMSfMW3zpeAjKXyKLhmY4QW1DXurrtSPEJ6CjX3SEh",
-              "inbox_count":6,
-              "timestamp":"2022-07-26 12:46:51.578765358"
-            }
-        },
-        {
-            "Gateway":{
-              "gateway_id":"Fo4f4SQLdoyoGkFae5TpVhRVoXCF8UiypLVGtGjujVPf",
-              "inbox_count":8,
-              "timestamp":"2022-07-26 12:47:34.149270862"
-            }
-        }
-      ]                            
-```
-~~~
-
 ### Upgrading your gateway 
-* pause your gateway process 
-* replace the existing binary with the newest binary (which you can either compile yourself or grab from our [releases page](https://github.com/nymtech/nym/releases))
+
+>These instructions are specifically regarding upgrading your gateway binary from one version to another. If you want to change node information such as the listening port, you can do this by clicking the `node settings` tab in the `bond` page of the wallet.
+
+Upgrade your gateway by doing the following: 
+* pause your gateway process. 
+* replace the existing binary with the newest binary (which you can either compile yourself or grab from our [releases page](https://github.com/nymtech/nym/releases)).
 * re-run `init` to pull in changes to `config.toml`. **`init` will never overwrite keys** so don't worry about your address changing.  
 * restart your gateway process with the new binary.
 * rebond your gateway, updating the version number.  
@@ -350,9 +305,6 @@ WantedBy=multi-user.target
 
 Put the above file onto your system at `/etc/systemd/system/nym-gateway.service`.
 
-If you want to enable statistics mode, the start command would be: 
-`ExecStart=/home/nym/nym-gateway run --id supergateway --enabled-statistics true`
-  
 Change the path in `ExecStart` to point at your gateway binary (`nym-gateway`), and the `User` so it is the user you are running as.
 
 If you have built nym on your server, and your username is `jetpanther`, then the start command might look like this:
