@@ -15,8 +15,6 @@ jobs:
       - uses: actions/setup-node@v3
         with:
           node-version: "16"
-      - run: npm install
-        continue-on-error: true
       - uses: actions-rs/toolchain@v1
         with:
           toolchain: stable
