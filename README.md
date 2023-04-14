@@ -1,4 +1,7 @@
-# Nym Documentation
+# Nym Documentation (ARCHIVED)
+
+> This repository is archived. Documentation has moved to the `Documentation/` directory of the [nym monorepo](https://github.com/nymtech/nym). 
+
 Documentation for the Nym privacy platform built using the [mdBook](https://rust-lang.github.io/mdBook/) docs framework.
 
 Documentation can be viewed at https://nymtech.net/docs
