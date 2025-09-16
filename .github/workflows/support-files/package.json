@@ -10,9 +10,9 @@
   "dependencies": {
     "dotenv": "^16.0.0",
     "handlebars": "^4.7.7",
-    "matrix-js-sdk": "^9.3.0",
+    "matrix-js-sdk": "^38.2.0",
     "node-localstorage": "^2.1.6",
-    "octokit": "^1.7.1",
+    "octokit": "^5.0.3",
     "olm": "https://packages.matrix.org/npm/olm/olm-3.2.1.tgz",
     "remark-emoji": "^2.2.0",
     "remark-html": "^13.0.2",
